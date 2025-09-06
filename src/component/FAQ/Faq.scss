@@ -1,0 +1,70 @@
+@use "../../Styles/base/variables" as *;
+@use "../../Styles/base/mixins" as *;
+
+.faq-container {
+  @include flex-center;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  background: $background-color;
+  color: $primary-color;
+}
+
+.faq-heading {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.faq-list {
+  width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid $secondary-color;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.faq-question {
+  width: 100%;
+  background: #2a2a2a;
+  border: none;
+  color: $primary-color;
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  background: $secondary-color;
+}
+
+.faq-icon {
+  font-size: 22px;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  background: #111;
+  color: $text-color;
+  padding: 0px 15px;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.faq-answer p {
+  margin: 15px 0;
+  line-height: 1.5;
+}
+
+.faq-open .faq-answer {
+  max-height: 500px;
+  padding: 15px;
+}
